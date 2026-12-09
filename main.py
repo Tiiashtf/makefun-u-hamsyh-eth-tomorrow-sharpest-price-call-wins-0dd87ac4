@@ -47,6 +47,11 @@ def build_call() -> str:
     # and the Dec. 8 low, without needing a crash scenario.
     target = round(SPOT * (1 - 0.05 * pressure / 0.75))
     invalidation = SESSION_HIGH
+    # Internal consistency: the target must clear the Dec. 8 low
+    # (a real break, not a wick), and the invalidation must sit
+    # above spot so reaching it genuinely proves the call wrong.
+    assert target < SESSION_LOW < SPOT < invalidation
+    assert (SPOT - target) / SPOT > (invalidation - SPOT) / SPOT
     call = (
         f"ETH drops to ${target:,} tomorrow as the Fed's Dec. 9 "
         f"{FED_HIKE_BP}bp hike lands with hawkish 2027 projections. "
